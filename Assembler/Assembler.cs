@@ -166,6 +166,19 @@ public abstract class Assembler : TokenReader
         WriteWord(value.Value);
     }
 
+    // Writes flags(bit15-13) | address(bit12-0). Only the lower 13 bits are relocated by the linker.
+    protected void WriteLower13Bits(Token token, Address value, int flags)
+    {
+        var word = flags | (value.Value & 0x1FFF);
+        if (value.IsRelocatable() || value.Type == AddressType.External) {
+            @object.AddressUsages[CurrentAddress] = new Address(value.Type, word, value.Id, AddressPart.Lower13Bits);
+        }
+        else if (!value.IsConst()) {
+            ShowAddressUsageError(token);
+        }
+        WriteWord(word);
+    }
+
     protected void WriteWord(int value)
     {
         var bytes = ToBytes(value, 2);
