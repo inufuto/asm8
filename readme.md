@@ -20,6 +20,7 @@ This repository contains following Visual Studio Solutions:
 |Asm83.sln|assembler for SM83|
 |Asm85.sln|assembler for SM85|
 |Asm900.sln|assembler for TLCS-900/H2|
+|Asm26.slnx|assembler for Signetics 2650|
 |LinkLE.sln|linker for little endian CPU|
 |LinkBE.sln|linker for big endian CPU|
 |Lib8.sln|librarian|
