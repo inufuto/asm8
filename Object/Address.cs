@@ -14,7 +14,9 @@ public enum AddressType
 public enum AddressPart
 {
     Word, LowByte, HighByte,
-    TripleByte, DoubleWord
+    TripleByte, DoubleWord,
+    // Value = flags(bit15-13) | address(bit12-0). The linker only adds the address to the lower 13 bits.
+    Lower13Bits
 }
 
 public class Address : IComparable<Address>

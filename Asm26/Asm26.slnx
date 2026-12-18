@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="../Assembler/Assembler.csproj" />
+  <Project Path="../Language/Language.csproj" />
+  <Project Path="../Object/Object.csproj" />
+  <Project Path="Asm26.csproj" />
+</Solution>

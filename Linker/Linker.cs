@@ -249,6 +249,10 @@ public abstract class Linker
                 }
                 segments[location.Type].WriteBytes(location.Value, ToBytes(addedValue, 4));
                 break;
+            case AddressPart.Lower13Bits:
+                addedValue = (offset & 0xE000) | ((address + (offset & 0x1FFF)) & 0x1FFF);
+                segments[location.Type].WriteBytes(location.Value, ToBytes(addedValue, 2));
+                break;
             default:
                 throw new ArgumentOutOfRangeException();
         }
@@ -308,8 +312,13 @@ public abstract class Linker
             else {
                 Debug.Assert(SegmentAddressTypes.Contains(value.Type));
                 var head = heads[value.Type];
-                var added = value.Add(head);
-                FixAddress(location, added, 0, added.Part, false);
+                if (value.Part == AddressPart.Lower13Bits) {
+                    FixAddress(location, new Address(value.Type, head), value.Value, value.Part, false);
+                }
+                else {
+                    var added = value.Add(head);
+                    FixAddress(location, added, 0, added.Part, false);
+                }
             }
         }
     }
